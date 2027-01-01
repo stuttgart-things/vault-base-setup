@@ -39,7 +39,7 @@ variable "dummy_kubeconfig" {
 }
 
 module "vault_base_setup" {
-  source = "../../"
+  source = "../../../"
 
   vault_addr         = var.vault_addr
   skip_tls_verify    = var.skip_tls_verify

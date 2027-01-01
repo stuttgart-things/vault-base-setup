@@ -10,7 +10,7 @@
 //     and unsealed from a helper container, then exercised over HTTPS with
 //     VAULT_CACERT wired up for proper CA verification.
 //
-// The test fixture lives at dagger/tests/fixture.tf and exercises the
+// The test fixture lives at .dagger/vault-base-setup/tests/fixture.tf and exercises the
 // Vault-native features of the root module (AppRole, UserPass, KV, PKI,
 // policies). Kubernetes / Helm / cert-manager / VSO / CSI features are
 // disabled because no live cluster is available inside the Dagger runtime.
@@ -41,11 +41,12 @@ type VaultBaseSetup struct {
 }
 
 // New constructs the module. Pass the repository root as `source`, for
-// example: `dagger call -m ./dagger --source=. test-terraform-apply-dev`.
+// example: `dagger call --source=. test-terraform-apply-dev`. It defaults to the
+// root of this repository.
 func New(
 	// Repository root containing the terraform module under test.
-	// +defaultPath=".."
-	// +ignore=[".dagger", "**/.terraform", "**/terraform.tfstate*"]
+	// +defaultPath="/"
+	// +ignore=[".git", ".dagger/*/internal", "**/.terraform", "**/terraform.tfstate*"]
 	source *dagger.Directory,
 ) *VaultBaseSetup {
 	return &VaultBaseSetup{Source: source}
@@ -170,12 +171,12 @@ func (m *VaultBaseSetup) TestTerraformApplyTls(
 }
 
 // terraformContainer mounts the repo at /src and chdirs into the test
-// fixture. The fixture references the parent module via `source = "../../"`.
+// fixture. The fixture references the root module via `source = "../../../"`.
 func (m *VaultBaseSetup) terraformContainer(image string) *dagger.Container {
 	return dag.Container().
 		From(image).
 		WithMountedDirectory("/src", m.Source).
-		WithWorkdir("/src/dagger/tests")
+		WithWorkdir("/src/.dagger/vault-base-setup/tests")
 }
 
 // generateTlsCerts produces a self-signed CA and server cert/key via openssl.

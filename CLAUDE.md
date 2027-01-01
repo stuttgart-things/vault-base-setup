@@ -65,6 +65,14 @@ This is a **single root module** (no submodules). All resources are in the root 
 
 Integration tests live in `tests/` and reference the parent module via `source = "../"`. They require a live Vault and Kubernetes cluster. CI runs them via GitHub Actions after validation passes.
 
+The Dagger module in `.dagger/vault-base-setup` applies the root module to a temporary Vault, without a cluster. It needs Dagger 1.0 or later. CI does not run it:
+
+```bash
+task dagger:test   # or: dagger call test-terraform-apply-dev, dagger call test-terraform-apply-tls
+```
+
+After a change of its functions run `dagger generate -y` and commit the result.
+
 ## CI/CD
 
 GitHub Actions workflow (`.github/workflows/terraform.yaml`) runs on feature/fix/renovate branches and PRs:
