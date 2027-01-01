@@ -4,6 +4,7 @@
     "config:recommended",
     "helpers:pinGitHubActionDigests"
   ],
+  "ignorePaths": [".dagger/**"],
   "packageRules": [
     {
       "description": "A templates release arrives as one PR for all workflows (github-workflow-templates#235)",

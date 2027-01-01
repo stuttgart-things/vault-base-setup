@@ -1,0 +1,12 @@
+[modules.vault-base-setup]
+source = ".dagger/vault-base-setup"
+main = true
+
+[modules.dagger-go-sdk]
+source = "github.com/dagger/go-sdk"
+
+[sdks.go]
+module = "dagger-go-sdk"
+
+[sdks.go.scopes.".dagger/vault-base-setup"]
+is-module = true
